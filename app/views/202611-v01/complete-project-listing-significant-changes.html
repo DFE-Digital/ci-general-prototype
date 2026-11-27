@@ -1,5 +1,6 @@
 {% extends "202611-v01/layouts/main-complete.html" %}
 {% from "moj/components/sub-navigation/macro.njk" import mojSubNavigation %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
 
 {% set pageName = "Significant change projects in progress" %}
 {% set bodyClasses = "complete-v1-page" %}
@@ -9,8 +10,76 @@
   { name: "Fiddlers Lane Community Primary School", urn: "105917", date: "Sept 2023", type: "Significant change", mat: "No", assigned: "Lisa Simpson" },
   { name: "John Spence Community High School", urn: "108644", date: "Nov 2023", type: "Significant change", mat: "No", assigned: "Waylon Smithers" },
   { name: "Heswall Primary School", urn: "105038", date: "Dec 2023", type: "Significant change", mat: "No", assigned: "Marge Simpson" },
-  { name: "Medlock Primary School", urn: "105483", date: "Jan 2024", type: "Significant change", mat: "No", assigned: "Lisa Simpson" }
+  { name: "Medlock Primary School", urn: "105483", date: "Jan 2024", type: "Significant change", mat: "No", assigned: "Lisa Simpson" },
+  { name: "Beechwood Primary School", urn: "140221", date: "Feb 2024", type: "Significant change", mat: "No", assigned: "Bart Simpson" },
+  { name: "Riverside Community School", urn: "140338", date: "Mar 2024", type: "Significant change", mat: "No", assigned: "Ned Flanders" },
+  { name: "St Peter's Church of England Primary School", urn: "140412", date: "Apr 2024", type: "Significant change", mat: "No", assigned: "Moe Szyslak" },
+  { name: "Greenfield Junior School", urn: "140529", date: "May 2024", type: "Significant change", mat: "No", assigned: "Edna Krabappel" },
+  { name: "Hillside Academy", urn: "140614", date: "Jun 2024", type: "Significant change", mat: "No", assigned: "Seymour Skinner" },
+  { name: "Oakfield Infant School", urn: "140707", date: "Jul 2024", type: "Significant change", mat: "No", assigned: "Krusty the Clown" },
+  { name: "Meadowbank Primary School", urn: "140818", date: "Aug 2024", type: "Significant change", mat: "No", assigned: "Milhouse Van Houten" },
+  { name: "St Mary's Catholic Primary School, Whitby", urn: "140903", date: "Sept 2024", type: "Significant change", mat: "No", assigned: "Patty Bouvier" },
+  { name: "King's Park High School", urn: "141014", date: "Oct 2024", type: "Significant change", mat: "No", assigned: "Selma Bouvier" },
+  { name: "Willow Tree Primary School", urn: "141125", date: "Nov 2024", type: "Significant change", mat: "No", assigned: "Barney Gumble" },
+  { name: "Northgate Community Primary School", urn: "141236", date: "Dec 2024", type: "Significant change", mat: "No", assigned: "Clancy Wiggum" },
+  { name: "St John's Church of England Primary School", urn: "141347", date: "Jan 2025", type: "Significant change", mat: "No", assigned: "Homer Simpson" },
+  { name: "Elm Grove Primary School", urn: "141458", date: "Feb 2025", type: "Significant change", mat: "No", assigned: "Marge Simpson" },
+  { name: "Castle Hill Academy", urn: "141569", date: "Mar 2025", type: "Significant change", mat: "No", assigned: "Lisa Simpson" },
+  { name: "Brookside Primary School", urn: "141670", date: "Apr 2025", type: "Significant change", mat: "No", assigned: "Waylon Smithers" },
+  { name: "Holy Trinity Catholic Primary School", urn: "141781", date: "May 2025", type: "Significant change", mat: "No", assigned: "Montgomery Burns" },
+  { name: "Westfield Community School", urn: "141892", date: "Jun 2025", type: "Significant change", mat: "No", assigned: "Ned Flanders" },
+  { name: "Ash Grove Primary School", urn: "142003", date: "Jul 2025", type: "Significant change", mat: "No", assigned: "Bart Simpson" },
+  { name: "St Michael's Church of England Primary School", urn: "142114", date: "Aug 2025", type: "Significant change", mat: "No", assigned: "Moe Szyslak" },
+  { name: "Parkview Junior School", urn: "142225", date: "Sept 2025", type: "Significant change", mat: "No", assigned: "Edna Krabappel" },
+  { name: "Highfield Academy", urn: "142336", date: "Oct 2025", type: "Significant change", mat: "No", assigned: "Seymour Skinner" },
+  { name: "Little Oaks Infant School", urn: "142447", date: "Nov 2025", type: "Significant change", mat: "No", assigned: "Krusty the Clown" },
+  { name: "Church Lane Primary School", urn: "142558", date: "Dec 2025", type: "Significant change", mat: "No", assigned: "Milhouse Van Houten" },
+  { name: "St Joseph's Catholic High School", urn: "142669", date: "Jan 2026", type: "Significant change", mat: "No", assigned: "Patty Bouvier" },
+  { name: "Millbrook Primary School", urn: "142770", date: "Feb 2026", type: "Significant change", mat: "No", assigned: "Selma Bouvier" },
+  { name: "The Beacon School", urn: "142881", date: "Mar 2026", type: "Significant change", mat: "No", assigned: "Barney Gumble" },
+  { name: "Southview Community Primary School", urn: "142992", date: "Apr 2026", type: "Significant change", mat: "No", assigned: "Clancy Wiggum" },
+  { name: "St Andrew's Church of England Primary School", urn: "143103", date: "May 2026", type: "Significant change", mat: "No", assigned: "Homer Simpson" },
+  { name: "Foxhill Primary School", urn: "143214", date: "Jun 2026", type: "Significant change", mat: "No", assigned: "Marge Simpson" },
+  { name: "Queensbridge Academy", urn: "143325", date: "Jul 2026", type: "Significant change", mat: "No", assigned: "Lisa Simpson" },
+  { name: "Harbour View Primary School", urn: "143436", date: "Aug 2026", type: "Significant change", mat: "No", assigned: "Waylon Smithers" },
+  { name: "Sacred Heart Catholic Primary School", urn: "143547", date: "Sept 2026", type: "Significant change", mat: "No", assigned: "Montgomery Burns" },
+  { name: "Woodlands Community School", urn: "143658", date: "Oct 2024", type: "Significant change", mat: "No", assigned: "Ned Flanders" },
+  { name: "Rosehill Primary School", urn: "143769", date: "Nov 2024", type: "Significant change", mat: "No", assigned: "Bart Simpson" },
+  { name: "St Paul's Church of England Junior School", urn: "143870", date: "Dec 2024", type: "Significant change", mat: "No", assigned: "Moe Szyslak" },
+  { name: "Lakeside Academy", urn: "143981", date: "Jan 2025", type: "Significant change", mat: "No", assigned: "Edna Krabappel" },
+  { name: "Cherry Tree Infant School", urn: "144092", date: "Feb 2025", type: "Significant change", mat: "No", assigned: "Seymour Skinner" },
+  { name: "Manor Park Primary School", urn: "144203", date: "Mar 2025", type: "Significant change", mat: "No", assigned: "Krusty the Clown" },
+  { name: "St Clare's Catholic Primary School", urn: "144314", date: "Apr 2025", type: "Significant change", mat: "No", assigned: "Milhouse Van Houten" },
+  { name: "Redwood High School", urn: "144425", date: "May 2025", type: "Significant change", mat: "No", assigned: "Patty Bouvier" },
+  { name: "The Orchard School", urn: "144536", date: "Jun 2025", type: "Significant change", mat: "No", assigned: "Selma Bouvier" },
+  { name: "Eastbrook Community Primary School", urn: "144647", date: "Jul 2025", type: "Significant change", mat: "No", assigned: "Barney Gumble" },
+  { name: "St Giles Church of England Primary School", urn: "144758", date: "Aug 2025", type: "Significant change", mat: "No", assigned: "Clancy Wiggum" },
+  { name: "Fernhill Primary School", urn: "144869", date: "Sept 2025", type: "Significant change", mat: "No", assigned: "Homer Simpson" },
+  { name: "Bridgewater Academy", urn: "144970", date: "Oct 2025", type: "Significant change", mat: "No", assigned: "Marge Simpson" }
 ] %}
+
+{% set pageSize = 20 %}
+{% set pageCount = (projects | length / pageSize) | round(0, "ceil") %}
+{% set currentPage = 1 %}
+{% if data.significantChangesPage %}
+  {% set currentPage = data.significantChangesPage | int %}
+{% endif %}
+{% if currentPage < 1 %}
+  {% set currentPage = 1 %}
+{% elif currentPage > pageCount %}
+  {% set currentPage = pageCount %}
+{% endif %}
+{% set startIndex = (currentPage - 1) * pageSize %}
+{% set listingPath = "/202611-v01/complete-project-listing-significant-changes?significantChangesPage=" %}
+
+{% set paginationItems = [] %}
+{% for pageNumber in range(1, pageCount + 1) %}
+  {% set paginationItems = paginationItems.concat([{
+    number: pageNumber,
+    href: listingPath + pageNumber,
+    current: pageNumber == currentPage
+  }]) %}
+{% endfor %}
 
 {% block content %}
   <div class="govuk-grid-row">
@@ -30,7 +99,7 @@
           href: "#transfers"
         }, {
           text: "Significant changes",
-          href: "/202611-v01/complete-project-listing-significant-changes",
+          href: listingPath + "1",
           active: true
         }, {
           text: "Form a MAT",
@@ -51,19 +120,47 @@
         </thead>
         <tbody class="govuk-table__body">
           {% for project in projects %}
-            <tr class="govuk-table__row">
-              <td class="govuk-table__cell">
-                <a class="govuk-link" href="#">{{ project.name }}</a>
-              </td>
-              <td class="govuk-table__cell">{{ project.urn }}</td>
-              <td class="govuk-table__cell">{{ project.date }}</td>
-              <td class="govuk-table__cell">{{ project.type }}</td>
-              <td class="govuk-table__cell">{{ project.mat }}</td>
-              <td class="govuk-table__cell">{{ project.assigned }}</td>
-            </tr>
+            {% if loop.index0 >= startIndex and loop.index0 < startIndex + pageSize %}
+              <tr class="govuk-table__row">
+                <td class="govuk-table__cell">
+                  <a class="govuk-link" href="#">{{ project.name }}</a>
+                </td>
+                <td class="govuk-table__cell">{{ project.urn }}</td>
+                <td class="govuk-table__cell">{{ project.date }}</td>
+                <td class="govuk-table__cell">{{ project.type }}</td>
+                <td class="govuk-table__cell">{{ project.mat }}</td>
+                <td class="govuk-table__cell">{{ project.assigned }}</td>
+              </tr>
+            {% endif %}
           {% endfor %}
         </tbody>
       </table>
+
+      {% if currentPage == 1 %}
+        {{ govukPagination({
+          next: {
+            href: listingPath + (currentPage + 1)
+          },
+          items: paginationItems
+        }) }}
+      {% elif currentPage == pageCount %}
+        {{ govukPagination({
+          previous: {
+            href: listingPath + (currentPage - 1)
+          },
+          items: paginationItems
+        }) }}
+      {% else %}
+        {{ govukPagination({
+          previous: {
+            href: listingPath + (currentPage - 1)
+          },
+          next: {
+            href: listingPath + (currentPage + 1)
+          },
+          items: paginationItems
+        }) }}
+      {% endif %}
     </div>
   </div>
 {% endblock %}
