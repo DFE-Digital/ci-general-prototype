@@ -1,0 +1,67 @@
+{% extends "202603-v01/layouts/main-complete.html" %}
+{% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
+
+{% block header %}
+  <header class="govuk-header" data-module="govuk-header">
+    <div class="govuk-header__container govuk-width-container">
+      <div class="govuk-header__logo">
+        <a href="/" class="govuk-header__link govuk-header__link--homepage">
+          <img src="/public/images/department-for-education_white.png" alt="Department for Education" class="govuk-header__logotype">
+        </a>
+      </div>
+    </div>
+  </header>
+
+  {{ govukServiceNavigation({
+    serviceName: "Complete conversions, transfers and changes",
+    serviceUrl: "/202611-v01/complete-project-listing-in-progress",
+    ariaLabel: "Service information",
+    navigationLabel: "Service navigation",
+    collapseNavigationOnMobile: false,
+    navigation: [{
+      text: "Your projects",
+      href: "#your-projects"
+    }, {
+      text: "Your team projects",
+      href: "#team-projects"
+    }, {
+      text: "All projects",
+      href: "/202611-v01/complete-project-listing-in-progress",
+      active: true
+    }, {
+      text: "Groups",
+      href: "#groups"
+    }, {
+      text: "Service support",
+      href: "#service-support"
+    }]
+  }) }}
+
+  <div class="govuk-phase-banner">
+    <div class="govuk-width-container">
+      <p class="govuk-phase-banner__content">
+        <strong class="govuk-tag govuk-phase-banner__content__tag">Prototype</strong>
+        <span class="govuk-phase-banner__text">This is a prototype service.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="moj-primary-navigation">
+    <div class="moj-primary-navigation__container">
+      <nav class="moj-primary-navigation" aria-label="Primary navigation">
+        <ul class="moj-primary-navigation__list">
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#handover">Handover</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" aria-current="page" href="#in-progress">In progress</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#by-month">By month</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#by-region">By region</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#by-user">By user</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#by-trust">By trust</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#by-local-authority">By local authority</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#completed">Completed</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#statistics">Statistics</a></li>
+          <li class="moj-primary-navigation__item"><a class="moj-primary-navigation__link" href="#reports">Reports</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+{% endblock %}

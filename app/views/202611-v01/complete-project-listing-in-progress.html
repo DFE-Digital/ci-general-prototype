@@ -1,0 +1,225 @@
+{% extends "202611-v01/layouts/main-complete.html" %}
+{% from "moj/components/sub-navigation/macro.njk" import mojSubNavigation %}
+{% from "govuk/components/pagination/macro.njk" import govukPagination %}
+
+{% set pageName="All projects in progress" %}
+{% set bodyClasses = "complete-v1-page" %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-4">All projects in progress</h1>
+
+      {{ mojSubNavigation({
+        label: "Project type sub navigation",
+        items: [{
+          text: "All projects",
+          href: "#all-projects",
+          active: true
+        }, {
+          text: "Conversions",
+          href: "#conversions"
+        }, {
+          text: "Transfers",
+          href: "#transfers"
+        }, {
+          text: "Form a MAT",
+          href: "#form-a-mat"
+        }]
+      }) }}
+
+      <table class="govuk-table app-project-list-table govuk-!-margin-top-2" data-project-list>
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">School or academy</th>
+            <th scope="col" class="govuk-table__header">ID</th>
+            <th scope="col" class="govuk-table__header">Conversion or transfer date</th>
+            <th scope="col" class="govuk-table__header">Project type</th>
+            <th scope="col" class="govuk-table__header">Form a MAT project?</th>
+            <th scope="col" class="govuk-table__header">Assigned to</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Academy North</td>
+            <td class="govuk-table__cell">EX001</td>
+            <td class="govuk-table__cell">February 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Alex Example</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Primary West</td>
+            <td class="govuk-table__cell">EX002</td>
+            <td class="govuk-table__cell">March 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Jamie Sample</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example School Central</td>
+            <td class="govuk-table__cell">EX003</td>
+            <td class="govuk-table__cell">April 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Taylor Demo</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="transfer" data-form-mat="yes">
+            <td class="govuk-table__cell">Example Community Academy</td>
+            <td class="govuk-table__cell">EX004</td>
+            <td class="govuk-table__cell">May 2027</td>
+            <td class="govuk-table__cell">Transfer</td>
+            <td class="govuk-table__cell">Yes</td>
+            <td class="govuk-table__cell">Morgan Example</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Park Primary</td>
+            <td class="govuk-table__cell">EX005</td>
+            <td class="govuk-table__cell">June 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Casey Sample</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example-on-Sea Primary</td>
+            <td class="govuk-table__cell">EX006</td>
+            <td class="govuk-table__cell">July 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Unassigned</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Brook Primary</td>
+            <td class="govuk-table__cell">EX007</td>
+            <td class="govuk-table__cell">August 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Jordan Example</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Vale Primary School</td>
+            <td class="govuk-table__cell">EX008</td>
+            <td class="govuk-table__cell">September 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Robin Sample</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="yes">
+            <td class="govuk-table__cell">Example Hill High School</td>
+            <td class="govuk-table__cell">EX009</td>
+            <td class="govuk-table__cell">October 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">Yes</td>
+            <td class="govuk-table__cell">Avery Demo</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="transfer" data-form-mat="no">
+            <td class="govuk-table__cell">Example St Anne's Primary</td>
+            <td class="govuk-table__cell">EX010</td>
+            <td class="govuk-table__cell">November 2027</td>
+            <td class="govuk-table__cell">Transfer</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Morgan Example</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Woodlands School</td>
+            <td class="govuk-table__cell">EX011</td>
+            <td class="govuk-table__cell">December 2027</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Taylor Demo</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Meadow School</td>
+            <td class="govuk-table__cell">EX012</td>
+            <td class="govuk-table__cell">January 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Alex Example</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Orchard Primary</td>
+            <td class="govuk-table__cell">EX013</td>
+            <td class="govuk-table__cell">February 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Jamie Sample</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Ridge Academy</td>
+            <td class="govuk-table__cell">EX014</td>
+            <td class="govuk-table__cell">March 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Casey Sample</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="yes">
+            <td class="govuk-table__cell">Example Fields Primary</td>
+            <td class="govuk-table__cell">EX015</td>
+            <td class="govuk-table__cell">April 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">Yes</td>
+            <td class="govuk-table__cell">Robin Sample</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Lakeside School</td>
+            <td class="govuk-table__cell">EX016</td>
+            <td class="govuk-table__cell">May 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Avery Demo</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Green Primary</td>
+            <td class="govuk-table__cell">EX017</td>
+            <td class="govuk-table__cell">June 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Jordan Example</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="conversion" data-form-mat="no">
+            <td class="govuk-table__cell">Example Castle School</td>
+            <td class="govuk-table__cell">EX018</td>
+            <td class="govuk-table__cell">July 2028</td>
+            <td class="govuk-table__cell">Conversion</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Unassigned</td>
+          </tr>
+          <tr class="govuk-table__row" data-project-type="transfer" data-form-mat="no">
+            <td class="govuk-table__cell">Example Farm Community School</td>
+            <td class="govuk-table__cell">EX019</td>
+            <td class="govuk-table__cell">August 2028</td>
+            <td class="govuk-table__cell">Transfer</td>
+            <td class="govuk-table__cell">No</td>
+            <td class="govuk-table__cell">Taylor Demo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      {{ govukPagination({
+        next: {
+          href: "#",
+          text: "Next"
+        },
+        items: [
+          {
+            number: 1,
+            href: "#",
+            current: true
+          },
+          {
+            number: 2,
+            href: "#"
+          },
+          {
+            ellipsis: true
+          },
+          {
+            number: 52,
+            href: "#"
+          }
+        ]
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}

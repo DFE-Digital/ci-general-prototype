@@ -765,5 +765,39 @@ window.GOVUKPrototypeKit.documentReady(() => {
       });
     });
   });
+
+  const projectList = document.querySelector('[data-project-list]');
+
+  if (projectList) {
+    const projectRows = Array.from(projectList.querySelectorAll('tbody tr'));
+    const projectTypeLinks = Array.from(document.querySelectorAll('nav[aria-label="Project type sub navigation"] a'));
+
+    function applyProjectTypeFilter(section) {
+      const projectTypeBySection = {
+        conversions: 'conversion',
+        transfers: 'transfer'
+      };
+
+      projectRows.forEach(function(row) {
+        const isFormAMat = section === 'form-a-mat' && row.dataset.formMat === 'yes';
+        const isMatchingType = row.dataset.projectType === projectTypeBySection[section];
+        row.hidden = section !== 'all-projects' && !isFormAMat && !isMatchingType;
+      });
+    }
+
+    projectTypeLinks.forEach(function(link) {
+      link.addEventListener('click', function(event) {
+        event.preventDefault();
+        const section = link.getAttribute('href').slice(1);
+        projectTypeLinks.forEach(function(typeLink) {
+          typeLink.removeAttribute('aria-current');
+          typeLink.parentElement.classList.remove('moj-sub-navigation__item--current');
+        });
+        link.setAttribute('aria-current', 'page');
+        link.parentElement.classList.add('moj-sub-navigation__item--current');
+        applyProjectTypeFilter(section);
+      });
+    });
+  }
   
 })
