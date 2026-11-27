@@ -1,0 +1,69 @@
+{% extends "202611-v01/layouts/main-complete.html" %}
+{% from "moj/components/sub-navigation/macro.njk" import mojSubNavigation %}
+
+{% set pageName = "Significant change projects in progress" %}
+{% set bodyClasses = "complete-v1-page" %}
+
+{% set projects = [
+  { name: "Old Moat Infant School", urn: "105438", date: "Dec 2022", type: "Significant change", mat: "No", assigned: "Homer Simpson" },
+  { name: "Fiddlers Lane Community Primary School", urn: "105917", date: "Sept 2023", type: "Significant change", mat: "No", assigned: "Lisa Simpson" },
+  { name: "John Spence Community High School", urn: "108644", date: "Nov 2023", type: "Significant change", mat: "No", assigned: "Waylon Smithers" },
+  { name: "Heswall Primary School", urn: "105038", date: "Dec 2023", type: "Significant change", mat: "No", assigned: "Marge Simpson" },
+  { name: "Medlock Primary School", urn: "105483", date: "Jan 2024", type: "Significant change", mat: "No", assigned: "Lisa Simpson" }
+] %}
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+      <h1 class="govuk-heading-xl">All significant changes in progress</h1>
+
+      {{ mojSubNavigation({
+        label: "Project sub-navigation",
+        items: [{
+          text: "All projects",
+          href: "/202611-v01/complete-project-listing-in-progress"
+        }, {
+          text: "Conversions",
+          href: "#conversions"
+        }, {
+          text: "Transfers",
+          href: "#transfers"
+        }, {
+          text: "Significant changes",
+          href: "/202611-v01/complete-project-listing-significant-changes",
+          active: true
+        }, {
+          text: "Form a MAT",
+          href: "#form-a-mat"
+        }]
+      }) }}
+
+      <table class="govuk-table app-project-list-table" aria-label="Significant change projects table">
+        <thead class="govuk-table__head">
+          <tr class="govuk-table__row">
+            <th scope="col" class="govuk-table__header">School or academy</th>
+            <th scope="col" class="govuk-table__header">URN</th>
+            <th scope="col" class="govuk-table__header">Conversion or transfer date</th>
+            <th scope="col" class="govuk-table__header">Project type</th>
+            <th scope="col" class="govuk-table__header">Form a MAT project?</th>
+            <th scope="col" class="govuk-table__header">Assigned to</th>
+          </tr>
+        </thead>
+        <tbody class="govuk-table__body">
+          {% for project in projects %}
+            <tr class="govuk-table__row">
+              <td class="govuk-table__cell">
+                <a class="govuk-link" href="#">{{ project.name }}</a>
+              </td>
+              <td class="govuk-table__cell">{{ project.urn }}</td>
+              <td class="govuk-table__cell">{{ project.date }}</td>
+              <td class="govuk-table__cell">{{ project.type }}</td>
+              <td class="govuk-table__cell">{{ project.mat }}</td>
+              <td class="govuk-table__cell">{{ project.assigned }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
